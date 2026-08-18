@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Design: Homepage AI Usage Section</title>
+<style>
+  :root {
+    --ink: oklch(16% 0.012 250);
+    --asphalt: oklch(21% 0.014 250);
+    --seam: oklch(32% 0.014 250);
+    --paper: oklch(98% 0.002 250);
+    --steel: oklch(72% 0.016 250);
+    --signal: oklch(87% 0.23 135);
+    --amber: oklch(80% 0.16 75);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 48px 24px 96px;
+    background: var(--ink);
+    color: var(--paper);
+    font: 15px/1.65 ui-monospace, "IBM Plex Mono", SFMono-Regular, Menlo, monospace;
+  }
+  .wrap { max-width: 940px; margin: 0 auto; }
+  header {
+    border: 2px solid var(--signal);
+    padding: 24px 28px;
+    margin-bottom: 40px;
+    box-shadow: 6px 6px 0 0 var(--seam);
+  }
+  h1 {
+    font-family: "Archivo Black", system-ui, sans-serif;
+    font-size: 34px; line-height: 1.05; margin: 0 0 10px;
+    letter-spacing: -0.02em; text-transform: uppercase;
+  }
+  .meta { color: var(--steel); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+  h2 {
+    font-family: "Archivo Black", system-ui, sans-serif;
+    font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--signal); margin: 44px 0 14px;
+    border-bottom: 2px solid var(--seam); padding-bottom: 8px;
+  }
+  h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--amber); margin: 26px 0 8px; }
+  p, li { color: color-mix(in oklch, var(--paper) 88%, var(--ink)); }
+  code {
+    background: var(--asphalt); border: 1px solid var(--seam);
+    padding: 1px 5px; border-radius: 2px; font-size: 13px; color: var(--signal);
+  }
+  pre {
+    background: var(--asphalt); border: 2px solid var(--seam);
+    padding: 16px 18px; overflow-x: auto; font-size: 13px; line-height: 1.55;
+  }
+  pre code { background: none; border: 0; padding: 0; color: var(--paper); }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; }
+  th, td { border: 1px solid var(--seam); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--asphalt); color: var(--signal); text-transform: uppercase; font-size: 11px; letter-spacing: 0.12em; }
+  .callout {
+    border-left: 4px solid var(--amber); background: var(--asphalt);
+    padding: 14px 18px; margin: 18px 0;
+  }
+  .callout strong { color: var(--amber); }
+  .decision { border-left: 4px solid var(--signal); background: var(--asphalt); padding: 14px 18px; margin: 18px 0; }
+  .decision strong { color: var(--signal); }
+  ul { padding-left: 20px; }
+  li { margin: 5px 0; }
+  .tag {
+    display: inline-block; border: 1px solid var(--seam); background: var(--asphalt);
+    padding: 2px 8px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--steel); margin-right: 6px;
+  }
+  .num { color: var(--signal); font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Homepage AI Usage Section</h1>
+  <div class="meta">Design spec &middot; 08/18/2026 &middot; aaronmolina-astro &middot; status: approved</div>
+</header>
+
+<h2>1. Summary</h2>
+<p>
+  Add a homepage section that publishes real AI coding-tool usage pulled from T3 Code's local
+  usage cache: a headline notional token cost, a Claude Code vs Codex split, a daily cost chart,
+  and five metric cards. The numbers are proof for the speed-via-AI positioning the rest of the
+  site asserts.
+</p>
+<p>
+  A local script parses T3's cache, prices every request, and writes a generated JSON file that
+  gets committed. Astro reads it through a content collection at build time. Netlify never touches
+  the source machine.
+</p>
+
+<h2>2. Decisions made</h2>
+<table>
+  <tr><th>Question</th><th>Decision</th><th>Why</th></tr>
+  <tr>
+    <td>How data reaches the deploy</td>
+    <td>Committed snapshot JSON, regenerated on demand</td>
+    <td>The T3 cache only exists on the Mac. Neon was considered and dropped: it added a migration, a push step, and a build hook for data that changes daily at most.</td>
+  </tr>
+  <tr>
+    <td>Read path</td>
+    <td>Build-time via content collection</td>
+    <td>Site is static, no SSR adapter. Static HTML means no loading skeleton and no failure mode in front of a visitor.</td>
+  </tr>
+  <tr><td>Access pattern</td><td>Content collection singleton + Zod</td><td>Mandated by CLAUDE.md, matches the seven existing <code>site*</code> collections, and the schema doubles as the build-time validity check.</td></tr>
+  <tr><td>Visual scope</td><td>Overview cards + provider split + chart</td><td>Per-model breakdown table explicitly dropped.</td></tr>
+  <tr><td>Chart</td><td>Chart.js, tree-shaken</td><td>Chosen over hand-rolled SVG.</td></tr>
+  <tr><td>Window</td><td>Rolling 90 days</td><td>Larger totals, smooths slow weeks, recomputed each sync so it always reads current.</td></tr>
+  <tr><td>Cost disclosure</td><td>Full notional cost shown</td><td>The figure is list-price-equivalent, not actual spend, and carries an explicit footnote saying so. Not a margin disclosure.</td></tr>
+</table>
+
+<h2>3. Data source</h2>
+<p>Two files, both machine-local, neither committed:</p>
+<ul>
+  <li><code>~/.t3/userdata/usage-scan-cache.json</code> &mdash; every metered request, ~4.8&nbsp;MB</li>
+  <li><code>~/.t3/userdata/usage-model-rates.json</code> &mdash; the LiteLLM price table under a <code>document</code> key</li>
+</ul>
+
+<h3>Decoded record format</h3>
+<p>
+  The cache stores requests as positional arrays, not objects. Top-level <code>models</code> and
+  <code>sessions</code> arrays are the index targets. Verified against 53,280 records.
+</p>
+<pre><code>{
+  version: 2,
+  models:   ["claude-fable-5", "claude-sonnet-5", ...],
+  sessions: ["35f52902-...", ...],
+  files: {
+    "&lt;absolute path to .jsonl&gt;": {
+      s: 101620,              // file size in bytes
+      m: 1785461747447.2,     // mtime, cache invalidation key
+      p: "claude" | "codex",  // provider, per FILE not per record
+      r: [ /* records */ ]
+    }
+  }
+}
+
+// record tuple, always length 10
+[
+  0: timestampMs,
+  1: modelIndex,      // into models[]
+  2: sessionIndex,    // into sessions[]
+  3: uncachedInputTokens,
+  4: cacheReadTokens,
+  5: cacheWriteTokens,
+  6: outputTokens,
+  7: reasoningTokens, // subset of output, do not add separately
+  8: "msg_x:req_y" | null,
+  9: null             // always null across all 53,280 records
+]</code></pre>
+
+<div class="callout">
+  <strong>Provider lives on the file, not the record.</strong> The sync script must carry
+  <code>files[path].p</code> down into each record before aggregating.
+</div>
+
+<h2>4. Cost model</h2>
+<p>Model names in the cache are mostly not keys in the rate table. Resolution order:</p>
+<pre><code>resolve(model) = rates[model]
+              ?? rates["anthropic." + model]
+              ?? rates["azure/" + model]
+              ?? UNPRICED</code></pre>
+<p>Per record, using the resolved rate:</p>
+<pre><code>cost    = uncachedInput * input_cost_per_token
+        + cacheRead     * cache_read_input_token_cost
+        + cacheWrite     * cache_creation_input_token_cost
+        + output        * output_cost_per_token
+
+savings = cacheRead * (input_cost_per_token - cache_read_input_token_cost)</code></pre>
+<p>
+  <code>gpt-5.5</code> and <code>gpt-5.4</code> have no <code>cache_creation_input_token_cost</code>;
+  fall back to <code>input_cost_per_token</code> for those.
+</p>
+
+<h3>Unpriced models</h3>
+<p>
+  <code>&lt;synthetic&gt;</code> and <code>codex-auto-review</code> have no rate entry. They
+  contribute tokens but zero cost. Any <em>other</em> unresolved model must throw and fail the
+  sync, so a newly released model cannot silently deflate the headline figure.
+</p>
+
+<h3>Deduplication &mdash; load-bearing</h3>
+<div class="callout">
+  <strong>Dedupe on field 8 only when it is non-null.</strong>
+  Claude Code forks and resumes sessions, re-logging identical requests into multiple
+  <code>.jsonl</code> files: 21,725 of 53,280 rows are duplicates. Codex writes
+  <code>null</code> for all 18,982 of its rows, so a global dedupe erases Codex entirely
+  (<span class="num">$1,342.06 &rarr; $0.13</span>). A null ID means "not deduplicable,"
+  never "duplicate."
+</div>
+<pre><code>const seen = new Set();
+for (const rec of records) {
+  const id = rec[8];
+  if (id !== null) {
+    if (seen.has(id)) continue;
+    seen.add(id);
+  }
+  accumulate(rec);
+}</code></pre>
+
+<h3>Validation against the T3 UI</h3>
+<table>
+  <tr><th>Metric</th><th>T3 Usage screen</th><th>This algorithm</th><th></th></tr>
+  <tr><td>Codex total cost</td><td>$1,342.06</td><td>$1,342.06</td><td>exact</td></tr>
+  <tr><td>gpt-5.6-sol</td><td>$992.63</td><td>$992.63</td><td>exact</td></tr>
+  <tr><td>gpt-5.5</td><td>$261.20</td><td>$261.20</td><td>exact</td></tr>
+  <tr><td>gpt-5.6-terra</td><td>$83.07</td><td>$83.07</td><td>exact</td></tr>
+  <tr><td>gpt-5.6-luna</td><td>$4.37</td><td>$4.37</td><td>exact</td></tr>
+  <tr><td>Claude Code total</td><td>$5,017.93</td><td>$5,019.22</td><td>0.03%, window edge</td></tr>
+  <tr><td>Uncached input</td><td>80.5M</td><td>80.5M</td><td>exact</td></tr>
+  <tr><td>Reasoning tokens</td><td>2.52M</td><td>2.52M</td><td>exact</td></tr>
+</table>
+
+<h2>5. Architecture</h2>
+<pre><code>~/.t3/userdata/*.json          (machine-local, never committed)
+        |
+        |  pnpm usage:sync        scripts/sync-ai-usage.mjs
+        v
+src/content/site/ai-usage.json  (generated, COMMITTED)
+        |
+        |  siteAiUsage collection, Zod-validated at build
+        v
+getSiteEntry('siteAiUsage', 'ai-usage')
+        |
+        v
+AiUsageSection.astro  ->  static HTML + serialized daily series
+                              |
+                              v
+                       Chart.js <script> (client, no hydration)</code></pre>
+
+<div class="decision">
+  <strong>Generated data and hand-written copy never share a file.</strong>
+  <code>ai-usage.json</code> is fully machine-owned and safe to overwrite on every sync. The
+  eyebrow, title, and footnote live in <code>homepage.json</code>, which the script never opens.
+</div>
+
+<h2>6. Schema</h2>
+<p>New collection in <code>src/content.config.ts</code>, registered in the export block and added
+to the <code>SiteCollection</code> union in <code>src/lib/site-content.ts</code>.</p>
+<pre><code>const siteAiUsage = defineCollection({
+  loader: glob({ pattern: 'ai-usage.json', base: './src/content/site' }),
+  schema: z.object({
+    generatedAt: z.string().datetime(),
+    windowDays: z.number().int().positive(),
+    windowStart: z.string(),          // YYYY-MM-DD
+    windowEnd: z.string(),            // YYYY-MM-DD
+    totalCost: z.number().nonnegative(),
+    sessions: z.number().int().nonnegative(),
+    activeDays: z.number().int().positive(),
+    metrics: z.object({
+      processedTokens:   z.number().int().nonnegative(),
+      cachedInput:       z.number().int().nonnegative(),
+      uncachedInput:     z.number().int().nonnegative(),
+      cacheWrites:       z.number().int().nonnegative(),
+      output:            z.number().int().nonnegative(),
+      reasoning:         z.number().int().nonnegative(),
+      cacheSavings:      z.number().nonnegative(),
+      cacheSavingsRatio: z.number().positive(),
+    }),
+    providers: z.array(z.object({
+      id:        z.enum(['claude', 'codex']),
+      label:     z.string().min(1),
+      cost:      z.number().nonnegative(),
+      tokens:    z.number().int().nonnegative(),
+      costShare: z.number().min(0).max(1),
+    })).min(1),
+    daily: z.array(z.object({
+      date:   z.string(),             // YYYY-MM-DD
+      claude: z.number().nonnegative(),
+      codex:  z.number().nonnegative(),
+    })).min(1),
+  }),
+});</code></pre>
+<p>
+  The schema is the contract across a machine boundary: the output contract the Mac-side script
+  must satisfy, and the input contract Netlify's build enforces. Neither side imports the other.
+  A malformed generated file fails <code>astro build</code> rather than shipping wrong numbers,
+  which is why no separate verification script is needed.
+</p>
+
+<h2>7. Components</h2>
+<table>
+  <tr><th>File</th><th>Type</th><th>Responsibility</th></tr>
+  <tr><td><code>organisms/sections/AiUsageSection.astro</code></td><td>new</td><td>Dark-tone section. Two-column on desktop: headline cost plus provider split left, chart right. Metric cards in a row beneath.</td></tr>
+  <tr><td><code>molecules/MetricCard.astro</code></td><td>new</td><td>Label, then value, then caption ("6.17B" / "99.0% of observed input").</td></tr>
+  <tr><td><code>molecules/ProviderSplitBar.astro</code></td><td>new</td><td>One provider row: name, cost, proportional bar, share caption.</td></tr>
+  <tr><td><code>atoms/UsageChart.astro</code></td><td>new</td><td>Canvas plus the Chart.js init script. Receives the daily series as a prop.</td></tr>
+</table>
+<p>
+  <code>StatItem.astro</code> is deliberately not extended. Its order is value-then-label, the
+  inverse of these cards, and it has no caption slot. Serving both shapes from one component would
+  make it worse at each.
+</p>
+<p>All components are typed with TS interfaces and carry JSDoc, per CLAUDE.md.</p>
+
+<h2>8. Chart</h2>
+<ul>
+  <li><code>chart.js</code> added as a dependency. Imported inside an Astro <code>&lt;script&gt;</code>, not a React island, so there is no <code>client:</code> directive and no hydration cost.</li>
+  <li>Register only <code>LineController</code>, <code>LineElement</code>, <code>PointElement</code>, <code>LinearScale</code>, <code>CategoryScale</code>, <code>Filler</code>, and <code>Tooltip</code> rather than importing <code>chart.js/auto</code>. Roughly 25&nbsp;KB gzipped instead of roughly 70&nbsp;KB.</li>
+  <li>Two filled line series. Claude Code uses <code>--color-signal</code>, Codex uses <code>--color-amber</code>; both hold up against <code>--color-ink</code> and stay in palette.</li>
+  <li>The <code>dataviz</code> skill is invoked at implementation time for axis, tooltip, and legend specifics.</li>
+  <li><code>prefers-reduced-motion</code> disables entry animation.</li>
+</ul>
+
+<h2>9. Copy and placement</h2>
+<p>
+  New <code>aiUsage</code> block in <code>homepage.json</code> and its schema: eyebrow, title,
+  description, the <code>costFootnote</code> ("if billed at full API rate"), and provider labels.
+</p>
+<p>
+  Placed in <code>index.astro</code> after <code>SkillsShowcase</code> and before the AI showcase
+  projects, since it is the evidence for the speed claim those projects assert. Dark tone,
+  consistent with the alternating section rhythm.
+</p>
+
+<h2>10. Verification</h2>
+<ul>
+  <li>The sync script prints its computed totals so they can be compared against a freshly refreshed T3 Usage screen before committing.</li>
+  <li>The script asserts every model resolves to a rate, except the two known unpriced entries, and exits non-zero otherwise.</li>
+  <li>Zod validates the generated file during <code>astro build</code>.</li>
+  <li><code>pnpm build</code> must pass; the section is checked at mobile and desktop widths.</li>
+</ul>
+
+<h2>11. Out of scope</h2>
+<ul>
+  <li>Per-model breakdown table (explicitly dropped).</li>
+  <li>Any runtime API, database, or Neon involvement.</li>
+  <li>Automatic scheduled refresh. The sync is run manually.</li>
+  <li>A user-facing 7/30/90-day toggle. The window is fixed at 90 days.</li>
+</ul>
+
+</div>
+</body>
+</html>

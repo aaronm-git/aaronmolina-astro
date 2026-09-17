@@ -38,10 +38,12 @@ interface Props {
   primaryCta?: CTA;
   /** Secondary call-to-action button (split variant only) */
   secondaryCta?: CTA;
+  /** Let a parent content column supply the minimal hero's width and gutters. */
+  contained?: boolean;
   class?: string;
 }
 
-const { variant = 'minimal', eyebrow, headline, subheadline, description, badges, primaryCta, secondaryCta, class: className = '' } = Astro.props;
+const { variant = 'minimal', eyebrow, headline, subheadline, description, badges, primaryCta, secondaryCta, contained = false, class: className = '' } = Astro.props;
 
 const hasRightSlot = Astro.slots.has('right');
 ---
@@ -119,7 +121,7 @@ const hasRightSlot = Astro.slots.has('right');
 {
   variant === 'minimal' && (
     <section class={`section-py ${className}`}>
-      <div class="container max-w-3xl">
+      <div class={contained ? 'w-full' : 'container max-w-3xl'}>
         {eyebrow && <span class="text-signal-deep mb-3 block font-mono text-xs font-bold tracking-[0.18em] uppercase">{eyebrow}</span>}
         <Heading level={1} size="xl">
           {headline}

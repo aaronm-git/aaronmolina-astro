@@ -1,0 +1,42 @@
+---
+config:
+  theme: base
+  themeVariables:
+    fontFamily: IBM Plex Mono, monospace
+    fontSize: 20px
+    primaryColor: '#e8e8df'
+    primaryTextColor: '#171a17'
+    primaryBorderColor: '#171a17'
+    lineColor: '#171a17'
+    secondaryColor: '#b6f36a'
+    tertiaryColor: '#f5f5ef'
+    clusterBkg: '#e8e8df'
+    clusterBorder: '#171a17'
+  flowchart:
+    curve: stepAfter
+    htmlLabels: false
+    nodeSpacing: 24
+    rankSpacing: 42
+    padding: 20
+    wrappingWidth: 540
+    subGraphTitleMargin:
+      top: 12
+      bottom: 24
+---
+flowchart TB
+  client["Aaron's AI client<br/>Authenticated HTTP request"]
+  subgraph railway["PAGELYFT MCP / RAILWAY"]
+    auth["Auth0 token verification<br/>Exact user ID allowlist"]
+    tools["Tool permissions + Zod validation<br/>TypeScript / Bun"]
+    adapters["Google API adapters<br/>Server-held OAuth credentials or API key"]
+    auth --> tools --> adapters
+  end
+  client --> auth
+  adapters --> search["Search Console<br/>Business Profile"]
+  adapters --> analytics["GA4<br/>Tag Manager"]
+  adapters --> ads["Google Ads<br/>PageSpeed Insights"]
+  search & analytics & ads --> response["Tool result to client<br/>Data + source + time, or failure reason"]
+  classDef green fill:#b6f36a,stroke:#171a17,stroke-width:2px,color:#171a17
+  classDef dark fill:#171a17,stroke:#171a17,stroke-width:2px,color:#f5f5ef
+  class client,response green
+  class auth,tools,adapters dark

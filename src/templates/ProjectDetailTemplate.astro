@@ -39,13 +39,9 @@ const { title, summary, featured, completedOn, liveUrl, repoUrl, technologies, f
 const completionDate = completedOn?.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
 ---
 
-<MainLayout title={title} description={summary}>
-  <article class="mx-auto max-w-screen-lg">
-    <nav class="mb-4 px-6">
-      <Button href="/projects" variant="ghost-ink" size="sm">{copy.backLabel}</Button>
-    </nav>
-
-    <HeroSection variant="minimal" headline={title} description={summary} class="py-4">
+<MainLayout title={title} description={summary} breadcrumbsClass="max-w-3xl">
+  <article class="mx-auto w-full max-w-3xl px-6">
+    <HeroSection variant="minimal" contained headline={title} description={summary} class="py-4">
       <div class="mt-4 flex flex-wrap items-center gap-3">
         {featured && <Badge label={copy.featuredBadge} variant="phase" size="sm" />}
         {completionDate && <Badge label={completionDate} variant="outline" size="sm" />}
@@ -73,7 +69,7 @@ const completionDate = completedOn?.toLocaleDateString('en-US', { year: 'numeric
 
     {
       featuredImage && (
-        <div class="border-ink shadow-hard mx-6 mt-8 overflow-hidden rounded-md border-2">
+        <div class="border-ink shadow-hard mt-8 overflow-hidden rounded-md border-2">
           <Image src={featuredImage} alt={title} class="h-full w-full object-cover" loading="eager" width={1200} height={630} />
         </div>
       )
@@ -81,13 +77,13 @@ const completionDate = completedOn?.toLocaleDateString('en-US', { year: 'numeric
 
     {
       project.body && (
-        <div class="typography mx-auto max-w-screen-md px-6 py-12">
+        <div class="typography py-12">
           <slot />
         </div>
       )
     }
 
-    <section class="px-6 py-8">
+    <section class="py-8">
       <InfoBox variant="muted">
         <div class="mb-4 flex items-end justify-between gap-4">
           <h2 class="font-display text-ink text-lg font-black uppercase">{copy.detailsHeading}</h2>
@@ -141,6 +137,6 @@ const completionDate = completedOn?.toLocaleDateString('en-US', { year: 'numeric
       </InfoBox>
     </section>
 
-    <CTASection title={ctaCopy.title} description={ctaCopy.description} buttonLabel={ctaCopy.buttonLabel} buttonHref={ctaCopy.buttonHref} class="mt-8" />
   </article>
+  <CTASection title={ctaCopy.title} description={ctaCopy.description} buttonLabel={ctaCopy.buttonLabel} buttonHref={ctaCopy.buttonHref} class="mt-8" />
 </MainLayout>

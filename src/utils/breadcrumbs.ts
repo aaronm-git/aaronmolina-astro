@@ -28,6 +28,7 @@ export function generateBreadcrumbs(pathname: string): BreadcrumbItem[] {
   const labelMap: Record<string, string> = {
     hire: 'Services',
     projects: 'Projects',
+    'pagelyft-seo-agent': 'PageLyft MCP',
     experience: 'Experience',
     blog: 'Blog',
     contact: 'Contact',

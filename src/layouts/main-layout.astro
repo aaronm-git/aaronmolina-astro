@@ -21,9 +21,11 @@ export interface Props {
   title?: string;
   /** Meta description, and OG/Twitter description; falls back to the site description */
   description?: string;
+  /** Match breadcrumbs to a page's content column. */
+  breadcrumbsClass?: string;
 }
 
-const { title = settings.siteTitle, description = settings.siteDescription } = Astro.props;
+const { title = settings.siteTitle, description = settings.siteDescription, breadcrumbsClass = '' } = Astro.props;
 
 // Generate breadcrumbs from current pathname
 const breadcrumbs = generateBreadcrumbs(Astro.url.pathname);
@@ -99,7 +101,7 @@ const breadcrumbs = generateBreadcrumbs(Astro.url.pathname);
   <body class="bg-concrete text-ink antialiased">
     <Header />
     <main>
-      <div class="container">
+      <div class:list={['container', breadcrumbsClass]}>
         <Breadcrumbs items={breadcrumbs} />
       </div>
       <slot />

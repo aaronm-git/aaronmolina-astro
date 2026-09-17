@@ -3,7 +3,6 @@ import type { CollectionEntry } from 'astro:content';
 import MainLayout from '@/layouts/main-layout.astro';
 import HeroSection from '@/components/organisms/sections/HeroSection.astro';
 import CTASection from '@/components/organisms/sections/CTASection.astro';
-import Button from '@/components/atoms/Button.astro';
 import TagList from '@/components/molecules/TagList.astro';
 import AuthorBio from '@/components/molecules/AuthorBio.astro';
 import RelatedPosts from '@/components/molecules/RelatedPosts.astro';
@@ -41,13 +40,9 @@ const updatedDateFormatted = updatedDate ? formatDate(updatedDate, 'long') : '';
 const showUpdated = updatedDate && publishDate && updatedDate.getTime() !== publishDate.getTime();
 ---
 
-<MainLayout title={title} description={description}>
-  <article class="mx-auto max-w-screen-md">
-    <nav class="mb-4 px-6">
-      <Button href="/blog" variant="ghost-ink" size="sm">{copy.backLabel}</Button>
-    </nav>
-
-    <HeroSection variant="minimal" headline={title} description={description} class="py-4">
+<MainLayout title={title} description={description} breadcrumbsClass="max-w-3xl">
+  <article class="mx-auto w-full max-w-3xl px-6">
+    <HeroSection variant="minimal" contained headline={title} description={description} class="py-4">
       <div class="text-graphite mt-4 flex flex-wrap items-center gap-3 font-mono text-xs uppercase">
         {publishDate && <time datetime={publishDateISO}>{publishDateFormatted}</time>}
         {
@@ -61,23 +56,23 @@ const showUpdated = updatedDate && publishDate && updatedDate.getTime() !== publ
       </div>
     </HeroSection>
 
-    <div class="typography px-6 py-8">
+    <div class="typography py-8">
       <slot />
     </div>
 
     {
       tags && tags.length > 0 && techMap && (
-        <section class="border-seam border-t-2 px-6 py-8">
+        <section class="border-seam border-t-2 py-8">
           <p class="text-graphite mb-4 font-mono text-xs font-bold tracking-[0.1em] uppercase">{copy.topicsLabel}</p>
           <TagList tags={tags} techMap={techMap} linkToTagPage />
         </section>
       )
     }
 
-    <AuthorBio class="mx-6 my-8" />
+    <AuthorBio class="my-8" />
 
-    {allPosts.length > 0 && tags && tags.length > 0 && <RelatedPosts currentSlug={post.data.slug} currentTags={tags} posts={allPosts} class="mx-6 my-8" />}
+    {allPosts.length > 0 && tags && tags.length > 0 && <RelatedPosts currentSlug={post.data.slug} currentTags={tags} posts={allPosts} class="my-8" />}
 
-    <CTASection title={ctaCopy.title} description={ctaCopy.description} buttonLabel={ctaCopy.buttonLabel} buttonHref={ctaCopy.buttonHref} class="mt-8" />
   </article>
+  <CTASection title={ctaCopy.title} description={ctaCopy.description} buttonLabel={ctaCopy.buttonLabel} buttonHref={ctaCopy.buttonHref} class="mt-8" />
 </MainLayout>

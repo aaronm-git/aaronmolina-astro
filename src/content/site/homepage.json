@@ -1,16 +1,16 @@
 {
   "yearsOfExperienceStartYear": 2012,
   "meta": {
-    "title": "Senior React & Next.js Developer | Aaron Molina",
-    "description": "Senior full stack developer with {yearsOfExperience}+ years of production experience in React, Next.js, Astro, and headless CMS platforms. Available for new projects, remote US or Miami."
+    "title": "Lead Front-End Engineer & Digital Experience Manager | Aaron Molina",
+    "description": "Lead front-end engineer and digital experience manager in Miami. Cruise booking, live NBA web operations, and production AI workflows."
   },
   "hero": {
     "name": "Aaron Molina",
-    "headline": "Senior React & Next.js Developer",
-    "subheadline": "I ship production web apps with AI agents in the loop",
-    "description": "{yearsOfExperience}+ years of production work. I led frontend delivery for Clippers.com, migrated HEAT.com from Drupal, built content APIs at Azamara Cruises, and shipped PoolPuma on my own.",
-    "location": "Remote US / Miami, FL",
-    "availability": "Available for new projects"
+    "headline": "Lead Front-End Engineer",
+    "subheadline": "Web & Digital Experience Manager",
+    "description": "{yearsOfExperience}+ years delivering web projects across cruise, hospitality, sports, live entertainment, and consumer brands. I led front-end work at Azamara and the LA Clippers and helped migrate HEAT.com. Today I build full-stack applications with AI-assisted workflows at PageLyft.",
+    "location": "Miami, FL / Remote US",
+    "availability": "Open to full-time roles"
   },
   "heroDeck": {
     "cutout": "../../images/hero-cutout.png",
@@ -29,16 +29,16 @@
     "title": "Production code I have shipped for",
     "companies": [
       { "name": "LA Clippers", "logo": "../../assets/images/la-clippers-logo.svg", "alt": "LA Clippers logo" },
-      { "name": "Miami Heat", "logo": "../../assets/images/miami-heat-logo.svg", "alt": "Miami Heat logo" },
+      { "name": "Miami HEAT", "logo": "../../assets/images/miami-heat-logo.svg", "alt": "Miami Heat logo" },
       { "name": "Azamara", "logo": "../../assets/images/azamara-cruises-logo.svg", "alt": "Azamara Cruises logo" },
-      { "name": "Corsair", "logo": "../../assets/images/corsair-memory-logo.svg", "alt": "Corsair logo" },
+      { "name": "CORSAIR", "logo": "../../assets/images/corsair-memory-logo.svg", "alt": "Corsair logo" },
       { "name": "PoolPuma", "logo": "../../assets/images/poolpuma-logo.svg", "alt": "PoolPuma logo" }
     ]
   },
   "aiShowcase": {
     "eyebrow": "Agentic engineering",
-    "title": "Built with agents in the loop",
-    "subtitle": "AI agents are part of my daily workflow, and I work to make them smarter by building their tooling myself, from custom skills to deployed MCP servers. These are the projects where that work ships.",
+    "title": "Production AI Workflows",
+    "subtitle": "I use Claude Code, OpenAI Codex, and Gemini to build and ship software. I work from a written spec, use separate Git worktrees, and verify changes with automated tests, browser or emulator QA, and code review. I also build tools that give these agents access to the systems they need.",
     "projects": ["pagelyft-seo-agent", "poolpuma", "toodyloo-ai-todo-app", "pdf-generator-web-app"]
   },
   "portfolioChat": {
@@ -65,7 +65,7 @@
     "prompts": [
       "What did you ship for the LA Clippers?",
       "Tell me about TypeLyft",
-      "Are you available for contract work?",
+      "What full-time roles are you open to?",
       "What's your stack?"
     ]
   },
@@ -133,10 +133,10 @@
     "viewAllHref": "/blog"
   },
   "cta": {
-    "title": "Hiring a senior React or Next.js developer?",
-    "description": "I am available for new projects and open to full-time roles. Tell me what you are building and I will tell you whether I am the right fit.",
+    "title": "Hiring a front-end lead or digital experience manager?",
+    "description": "Open to full-time roles in the Miami area or remotely in the US. I’m particularly interested in cruise, hospitality, travel, and live entertainment.",
     "primaryButton": {
-      "label": "Book a discovery call",
+      "label": "Get in touch",
       "href": "/contact",
       "icon": "arrowRight"
     },
@@ -149,6 +149,6 @@
   "buttons": {
     "viewWorkLabel": "See the work",
     "readBlogLabel": "Read the Blog",
-    "hireMeLabel": "Book a discovery call"
+    "hireMeLabel": "Get in touch"
   }
 }

@@ -62,7 +62,23 @@ const experienceSubheading = pages.experience.subheadingTemplate.replaceAll('{ye
 
         <InfoBox title={pages.experience.coreCompetenciesTitle}>
           <ul class="space-y-3">
-            {pages.experience.coreCompetencies.map(item => <ListItem icon="check">{item.title}</ListItem>)}
+            {pages.experience.coreCompetencies.map(item => (
+              <ListItem icon="check">
+                <strong>{item.title}</strong>
+                <span class="block text-sm">{item.description}</span>
+              </ListItem>
+            ))}
+          </ul>
+        </InfoBox>
+
+        <InfoBox title={pages.experience.certificationsTitle} class="md:col-span-2">
+          <ul class="grid gap-3 md:grid-cols-3">
+            {pages.experience.certifications.map(({ name, issuer, year }) => (
+              <ListItem icon="award">
+                <strong>{name}</strong>
+                <span class="block text-sm">{issuer} · {year}</span>
+              </ListItem>
+            ))}
           </ul>
         </InfoBox>
       </div>

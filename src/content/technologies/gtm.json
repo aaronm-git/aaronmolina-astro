@@ -4,8 +4,12 @@
   "url": "",
   "featured": true,
   "sortOrder": 0,
-  "name": "GTM",
+  "name": "Google Tag Manager",
   "level": 5,
-  "projects": [],
+  "projects": [
+    "azamara-website",
+    "clippers-website",
+    "miami-heat-website"
+  ],
   "shortLabel": "GTM"
 }

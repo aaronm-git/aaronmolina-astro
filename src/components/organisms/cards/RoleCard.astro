@@ -36,6 +36,16 @@ const techMap = createTechMap(technologies);
 const duration = calculateDuration(role.data.startDate, role.data.endDate);
 const dateRange = formatDateRange(role.data.startDate, role.data.endDate, role.data.current);
 const orgName = organization?.data.name || role.data.organization;
+const employmentLabels = {
+  full_time: 'Full-time',
+  part_time: 'Part-time',
+  contract: 'Contract',
+  freelance: 'Freelance',
+  self_employed: 'Self-employed',
+  internship: 'Internship',
+};
+const employment = role.data.employmentType && employmentLabels[role.data.employmentType];
+const roleDetails = [employment, role.data.location].filter(Boolean).join(' · ');
 
 // Square badges and very wide wordmark lockups cannot share one size box: a
 // single height shrinks the wordmarks to a sliver, and a single width shrinks
@@ -99,7 +109,7 @@ const knockOutLogo = !organization?.data.logoHasBackdrop;
         )
       }
     </p>
-    {role.data.location && <p class="text-graphite text-sm">{role.data.location}</p>}
+    {roleDetails && <p class="text-graphite text-sm">{roleDetails}</p>}
 
     {
       showAllDetails && role.data.summary && (

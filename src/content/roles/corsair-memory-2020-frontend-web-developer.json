@@ -1,17 +1,16 @@
 {
-  "title": "Frontend Web Developer",
+  "title": "Front-End Web Developer",
   "slug": "corsair-memory-2020-frontend-web-developer",
   "organization": "corsair-memory",
   "location": "Miami, Florida, United States",
   "employmentType": "full_time",
   "startDate": "2020-01-01T00:00:00Z",
-  "endDate": "2022-03-01T00:00:00Z",
+  "endDate": "2022-05-01T00:00:00Z",
   "current": false,
-  "summary": "Built marketing landing pages and email campaigns, collaborating with marketing and influencer teams to grow engagement.",
+  "summary": "Built product landing pages and email campaigns, set up campaign tracking, and led accessibility work on OriginPC.com.",
   "highlights": [
-    "Designed and developed landing pages with Photoshop, React, HTML, CSS, and JavaScript",
-    "Created HTML email campaigns that improved open and click-through rates",
-    "Partnered with influencers to launch dedicated landing pages and live-show experiences"
+    "Built landing pages and HTML emails with marketing teams and partners including T-Pain, MKBHD, Intel, and NVIDIA. Used Google Tag Manager and UTM parameters to track campaigns.",
+    "Led the OriginPC.com WCAG 2.1 AA audit and remediation, including semantic markup, ARIA, keyboard navigation, and automated accessibility checks in CI."
   ],
   "achievements": [
     "Increased landing-page engagement by 20%",
@@ -22,9 +21,14 @@
     "javascript",
     "html5",
     "css3",
-    "photoshop"
+    "photoshop",
+    "gtm",
+    "accessibility",
+    "wcag-testing"
   ],
-  "projects": [],
+  "projects": [
+    "originpc-accessibility"
+  ],
   "featured": false,
   "sortOrder": 0,
   "isActive": true

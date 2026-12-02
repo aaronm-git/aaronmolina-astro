@@ -1,39 +1,43 @@
 {
-  "title": "Founder",
+  "title": "Principal Full-Stack Engineer & AI Workflow Consultant",
   "slug": "pagelyft-2023-owner-full-stack-developer",
   "organization": "pagelyft",
   "location": "Miami, Florida, United States",
-  "employmentType": "",
+  "employmentType": "self_employed",
   "startDate": "2023-10-01T00:00:00Z",
   "endDate": null,
   "current": true,
-  "summary": "Lead the vision and execution of modern Jamstack sites and composable commerce experiences focused on speed, scalability, and creativity.",
+  "summary": "Lead web development, CMS architecture, and technical SEO for clients while building production AI workflows and tools for marketing teams.",
   "highlights": [
-    "Lead web design and development for marketing and eCommerce websites",
-    "Implement Jamstack architecture to improve performance, security, and scalability",
-    "Build headless commerce integrations with Shopify and BigCommerce",
-    "Create component-based design systems to improve consistency and speed to market",
-    "Manage end-to-end delivery from strategy and UX to deployment and optimization",
-    "Ensure sites meet Core Web Vitals, accessibility, and SEO best practices"
+    "Own digital roadmaps, CMS architecture, bilingual websites, CRM routing, and technical SEO across Astro, Next.js, Sanity, Shopify, and WordPress projects.",
+    "Use Claude Code, OpenAI Codex, and Gemini to ship products such as PoolPuma and PageLyft Orbit. Define the work in a spec, use separate Git worktrees, and verify changes with automated tests, browser or emulator QA, and code and security reviews.",
+    "Built and deployed PageLyft MCP with TypeScript, Bun, and Railway. It connects AI tools to Google Search Console, GA4, Tag Manager, Business Profile, Google Ads, and PageSpeed with scoped permissions and validation before writes.",
+    "Built a Claude-powered tool that lets marketing teams publish landing and event pages within Sanity schemas and brand guidelines."
   ],
   "achievements": [
-    "Delivered high-performance sites optimized for Core Web Vitals and accessibility",
-    "Enabled faster marketing updates with composable, CMS-driven workflows"
+    "Grew a client’s organic clicks by 150% and impressions by 158% in six months."
   ],
   "technologies": [
     "astro",
     "nextjs",
     "react",
     "typescript",
-    "graphql",
     "sanity",
     "shopify",
-    "bigcommerce",
-    "core-web-vitals",
-    "seo"
+    "wordpress",
+    "claude-code",
+    "codex",
+    "mcp-servers",
+    "bun",
+    "ga4",
+    "gtm",
+    "core-web-vitals"
   ],
-  "projects": [],
-  "featured": false,
+  "projects": [
+    "pagelyft-seo-agent",
+    "poolpuma"
+  ],
+  "featured": true,
   "sortOrder": 0,
   "isActive": true
 }

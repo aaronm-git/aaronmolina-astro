@@ -3,11 +3,12 @@ title: Miami HEAT Website Migration
 slug: miami-heat-website
 summary: Migration and modernization of HEAT.com to a new tech stack, improving fan engagement and site performance.
 technologies:
-  - react
   - nba
   - bootstrap
   - wordpress
   - drupal
+  - rest-api
+  - gtm
   - seo
 featuredImage: ../../images/project-heat-new.jpg
 liveUrl: https://www.nba.com/heat
@@ -18,7 +19,7 @@ organization: miami-heat
 roles:
   - miami-heat-2022-frontend-web-developer
 ---
-Collaborated on the full-site migration of HEAT.com, KaseyaCenter.com, and HeatCheck.nba.com to a modern, mobile-first platform.
+Helped migrate HEAT.com from Drupal to WordPress and EJS. I maintained live NBA game feeds across HEAT.com, KaseyaCenter.com, and HeatCheckGaming.com, verified scores and stats during after-hours games, and worked with the e-commerce team on promotion links and GTM and UTM tracking.
 
 - Boosted fan engagement by 30% through responsive design improvements
 - Increased mobile traffic by 50% using Bootstrap and performance-focused practices

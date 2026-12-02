@@ -137,7 +137,7 @@ const roles = defineCollection({
     organization: z.string(),
     location: z.string().optional(),
     employmentType: z
-      .union([z.enum(['full_time', 'part_time', 'contract', 'freelance', 'internship']), z.literal('')])
+      .union([z.enum(['full_time', 'part_time', 'contract', 'freelance', 'self_employed', 'internship']), z.literal('')])
       .optional()
       .transform(val => (val === '' ? undefined : val)),
     startDate: z.union([z.string(), z.date()]).transform(val => (typeof val === 'string' ? new Date(val) : val)),
@@ -641,6 +641,12 @@ const sitePages = defineCollection({
       careerHighlightsTitle: z.string().min(1),
       keyAchievementsTitle: z.string().min(1),
       coreCompetenciesTitle: z.string().min(1),
+      certificationsTitle: z.string().min(1),
+      certifications: z.array(z.object({
+        name: z.string().min(1),
+        issuer: z.string().min(1),
+        year: z.number().int(),
+      })),
       coreCompetencies: z
         .array(
           z.object({

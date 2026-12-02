@@ -28,9 +28,9 @@
       }
     ],
     "cta": {
-      "title": "Hiring a senior React or Next.js developer?",
-      "description": "I am available for new projects and open to full-time roles. Tell me what you are building and I will tell you whether I am the right fit.",
-      "buttonLabel": "Book a discovery call",
+      "title": "Hiring a front-end lead or digital experience manager?",
+      "description": "Open to full-time roles in the Miami area or remotely in the US. I also take on select consulting and project work through PageLyft.",
+      "buttonLabel": "Get in touch",
       "buttonHref": "/contact"
     },
     "faq": [
@@ -74,12 +74,11 @@
     "hero": {
       "headline": "Hire a Senior Full Stack Web Developer",
       "subheadline": "React, Next.js, Astro, and headless CMS work",
-      "description": "{yearsOfExperience}+ years of production experience, including frontend delivery for Clippers.com and the HEAT.com migration off Drupal. I work as a project hire, on retainer, or embedded in an existing sprint process.",
+      "description": "{yearsOfExperience}+ years of web delivery, including cruise discovery and booking at Azamara, front-end leadership for Clippers.com, and full-stack development at PageLyft. I’m open to full-time roles and take on select projects through PageLyft.",
       "badges": [
         "Remote US",
         "Miami, FL",
-        "W2 or Contract",
-        "Available for new projects"
+        "Open to full-time roles"
       ],
       "primaryCta": {
         "label": "Book a discovery call",

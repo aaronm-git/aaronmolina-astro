@@ -40,14 +40,15 @@ export function formatDateRange(
   isCurrent: boolean = false,
   locale: string = 'en-US'
 ): string {
-  const start = formatDate(startDate, 'short', locale);
+  const formatMonth = new Intl.DateTimeFormat(locale, { ...formatOptions.short, timeZone: 'UTC' });
+  const start = formatMonth.format(startDate);
 
   if (isCurrent) {
     return `${start} - Present`;
   }
 
   if (endDate) {
-    const end = formatDate(endDate, 'short', locale);
+    const end = formatMonth.format(endDate);
     return `${start} - ${end}`;
   }
 
@@ -64,8 +65,8 @@ export function calculateDuration(startDate: Date, endDate?: Date): string {
   const end = endDate || new Date();
   const start = startDate;
 
-  let years = end.getFullYear() - start.getFullYear();
-  let months = end.getMonth() - start.getMonth();
+  let years = end.getUTCFullYear() - start.getUTCFullYear();
+  let months = end.getUTCMonth() - start.getUTCMonth();
 
   if (months < 0) {
     years--;

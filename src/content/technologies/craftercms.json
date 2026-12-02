@@ -1,8 +1,11 @@
 {
   "slug": "craftercms",
-  "category": "other",
+  "category": "cms",
   "url": "",
   "featured": false,
   "sortOrder": 0,
-  "name": "CrafterCMS"
+  "name": "CrafterCMS",
+  "projects": [
+    "azamara-website"
+  ]
 }

@@ -1,21 +1,19 @@
 {
-  "title": "Full-stack Developer",
+  "title": "Full-Stack Developer",
   "slug": "miami-heat-2022-frontend-web-developer",
   "organization": "miami-heat",
   "location": "Miami, Florida, United States",
-  "employmentType": "full_time",
+  "employmentType": "contract",
   "startDate": "2022-01-01T00:00:00Z",
   "endDate": "2022-07-01T00:00:00Z",
   "current": false,
-  "summary": "Migrated HEAT.com from Drupal to WordPress/EJS, refreshed site content, and integrated real-time game data APIs.",
+  "summary": "Helped migrate HEAT.com from Drupal to WordPress and EJS and maintained live NBA game feeds.",
   "highlights": [
-    "Key contributor in migrating HEAT.com from Drupal to WordPress and EJS",
-    "Updated content across HEAT.com, KaseyaCenter.com, and HeatCheckGaming.com",
-    "Redesigned the website experience to improve user engagement",
-    "Integrated RESTful APIs for real-time game and team data"
+    "Maintained live NBA REST API feeds across HEAT.com, KaseyaCenter.com, and HeatCheckGaming.com.",
+    "Verified scores and stats during after-hours games, checked promotion links with the e-commerce team, and set up GTM and UTM attribution."
   ],
   "achievements": [
-    "Improved user engagement by 20% after the redesign"
+    "Increased fan engagement by 30% and mobile traffic by 50%, and reduced page load times by 40%."
   ],
   "technologies": [
     "wordpress",
@@ -23,9 +21,12 @@
     "javascript",
     "bootstrap",
     "rest-api",
-    "nba"
+    "nba",
+    "gtm"
   ],
-  "projects": [],
+  "projects": [
+    "miami-heat-website"
+  ],
   "featured": false,
   "sortOrder": 0,
   "isActive": true

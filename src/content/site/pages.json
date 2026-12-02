@@ -28,47 +28,65 @@
     "emptyState": "No blog posts yet. Check back soon!"
   },
   "experience": {
-    "metaTitle": "Experience | Senior Full Stack Developer & AI Consultant - Aaron Molina",
-    "metaDescription": "Senior full stack developer with 14+ years building React, Next.js, composable architecture, and AI-powered applications. Professional experience at companies including the LA Clippers, Miami Heat, Azamara, and Corsair.",
+    "metaTitle": "Experience | Front-End Engineering & Digital Experience | Aaron Molina",
+    "metaDescription": "Explore Aaron Molina’s front-end, full-stack, and AI work at PageLyft, Azamara Cruises, the LA Clippers, Miami HEAT, and CORSAIR.",
     "heading": "Professional Experience",
-    "subheadingTemplate": "{yearsOfExperience}+ years as a senior full stack developer building production web experiences and AI-powered applications",
-    "intro": "My career spans React, Next.js, composable architecture, headless CMS, and now AI-powered development. I have shipped production code for sports teams, cruise lines, and technology companies. Here is a look at where I have been and what I have built.",
+    "subheadingTemplate": "{yearsOfExperience}+ years delivering production web experiences",
+    "intro": "I lead front-end engineering and manage digital experiences across cruise, hospitality, sports, live entertainment, and consumer brands. At Azamara, I built cruise discovery and booking features. In the NBA, I supported live game-day coverage and promotions. At PageLyft, I build full-stack apps and use AI workflows backed by testing and code review.",
     "workExperienceTitle": "Work Experience",
     "careerHighlightsTitle": "Career Highlights",
     "keyAchievementsTitle": "Key Achievements",
     "coreCompetenciesTitle": "Core Competencies",
     "coreCompetencies": [
       {
-        "title": "Full stack web development with modern frameworks",
-        "description": "Build scalable applications with React, Next.js, Astro, TanStack Start, and Node.js."
+        "title": "Front-end architecture & full-stack development",
+        "description": "Build production websites and applications with TypeScript, React, Next.js, Astro, and Vue/Nuxt."
       },
       {
-        "title": "AI-powered development with Claude Code, OpenAI, and MCP",
-        "description": "Ship production applications using AI agents and modern AI tooling."
+        "title": "Cruise discovery, booking & CMS",
+        "description": "Build cruise search, shore excursion listings, and Mapbox GL JS itinerary maps in CrafterCMS and connect them to Versonix Seaware."
       },
       {
-        "title": "Headless CMS architecture and implementation",
-        "description": "Design content platforms with Sanity, Storyblok, and Strapi that content teams love."
+        "title": "Python automation & content migration",
+        "description": "Validate, transform, and import records to replace manual publishing and data entry."
       },
       {
-        "title": "CI/CD pipelines and DevOps practices",
-        "description": "Automate builds, tests, and deployments with GitHub Actions, Docker, and cloud platforms."
+        "title": "Live operations & campaign attribution",
+        "description": "Support launches and live events, verify promotions, and track performance with Google Tag Manager, GA4, and UTM parameters."
       },
       {
-        "title": "Performance optimization and Core Web Vitals",
-        "description": "Improve load times and UX through measurable performance work and best practices."
+        "title": "Accessibility & web performance",
+        "description": "Remediate WCAG 2.1 AA issues and improve Core Web Vitals."
       },
       {
-        "title": "Cross-functional team collaboration and consulting",
-        "description": "Partner with design, product, and engineering teams or lead projects independently."
+        "title": "Production AI engineering & MCP",
+        "description": "Use Claude Code, OpenAI Codex, and Gemini with specifications, automated tests, browser QA, and code review. Build MCP servers and AI publishing tools."
+      }
+    ],
+    "certificationsTitle": "Licenses & Certifications",
+    "certifications": [
+      {
+        "name": "AWS Technical Essentials",
+        "issuer": "Amazon Web Services (AWS)",
+        "year": 2022
+      },
+      {
+        "name": "Full Stack Web Development Certificate",
+        "issuer": "Ironhack",
+        "year": 2017
+      },
+      {
+        "name": "Web Design",
+        "issuer": "University of Miami",
+        "year": 2011
       }
     ]
   },
   "contact": {
-    "metaTitle": "Contact | Hire a Full Stack Developer - Aaron Molina",
-    "metaDescription": "Looking to hire a full stack developer? Get in touch to discuss your React, Next.js, Astro, or AI-powered project. Remote US or Miami, FL based. Open to work.",
+    "metaTitle": "Contact | Aaron Molina, Lead Front-End Engineer",
+    "metaDescription": "Contact Aaron Molina about front-end engineering, full-stack development, and digital experience roles. Based in Miami and open to remote US roles.",
     "heading": "Get In Touch",
-    "intro": "Looking for a full stack developer who can build with AI, ship fast, and deliver production-grade results? I would love to hear about your project and explore how we can work together.",
+    "intro": "Open to full-time hybrid or on-site roles in South Florida and remote roles across the US. Reach out about front-end engineering, full-stack development, digital experience management, or applied AI work.",
     "hireCta": {
       "title": "Looking to Hire a Full Stack Developer?",
       "description": "Learn more about my services in composable web development, headless CMS, AI-powered applications, and frontend architecture.",
@@ -79,27 +97,25 @@
     "whyWorkWithMeTitle": "Why Work With Me?",
     "whyWorkWithMeItems": [
       {
-        "title": "Senior Full Stack Experience",
-        "description": "14+ years building production applications with React, Next.js, Astro, headless CMS, and AI integrations"
+        "title": "Front-End & Full-Stack Engineering",
+        "description": "I build and lead web projects with React, Next.js, Astro, Vue, and headless CMS platforms."
       },
       {
-        "title": "AI-Powered Delivery",
-        "description": "I use Claude Code, OpenAI, and MCP servers to ship higher quality code, faster"
+        "title": "Cruise & Live Entertainment",
+        "description": "I’ve supported cruise booking and promotional launches at Azamara and live game-day operations in the NBA."
       },
       {
-        "title": "Collaborative Approach",
-        "description": "Regular communication and feedback throughout the project, whether I join your team or lead independently"
+        "title": "Production AI Workflows",
+        "description": "I use Claude Code, OpenAI Codex, and Gemini with automated testing, browser QA, and code review."
       },
       {
-        "title": "Quality Assurance",
-        "description": "Clean, typed code with CI/CD pipelines, automated testing, performance optimization, and accessibility"
+        "title": "Measurement & Accessibility",
+        "description": "I instrument campaigns with Google Tag Manager and GA4 and improve accessibility and web performance."
       }
     ],
     "responseTimeTitle": "Response Time",
     "responseTimeItems": [
-      "I typically respond within 24 hours",
-      "Free consultation calls available",
-      "Available for remote projects across the US"
+      "I typically respond within 24 hours"
     ],
     "readyToStartTitle": "Ready to Start?",
     "readyToStartDescription": "Looking for something specific? Check out my recent work and technical expertise.",
@@ -116,14 +132,18 @@
       "emailPlaceholder": "your@email.com",
       "companyLabel": "Company (Optional)",
       "companyPlaceholder": "Your company",
-      "projectTypeLabel": "Project Type",
-      "projectTypePlaceholder": "Select a project type",
+      "projectTypeLabel": "Reason for reaching out",
+      "projectTypePlaceholder": "Select an inquiry type",
       "budgetLabel": "Budget Range (Optional)",
       "budgetPlaceholder": "Select budget range",
-      "detailsLabel": "Project Details",
-      "detailsPlaceholder": "Tell me about your project, timeline, and any specific requirements...",
+      "detailsLabel": "Message",
+      "detailsPlaceholder": "Tell me about the role or project.",
       "submitLabel": "Send Message",
       "projectTypeOptions": [
+        {
+          "value": "full-time",
+          "label": "Full-Time Opportunity"
+        },
         {
           "value": "frontend",
           "label": "Frontend Development"

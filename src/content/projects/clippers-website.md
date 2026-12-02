@@ -33,7 +33,9 @@ The official team site focused on ticketing, news, video, and merchandise.
 ![Clippers.com Screenshot](../../images/project-la-clippers.jpg)
 
 * Developed a high-performance frontend with Nuxt and TailwindCSS
-* Integrated RESTful APIs for dynamic content including game schedules, scores, and promotions
+* Integrated REST APIs for game schedules, scores, and promotions
+* Managed after-hours game-day web operations, logged live events, and verified scores and stats
+* Coordinated promotion links with the e-commerce team and used Google Tag Manager and UTM parameters to track campaigns
 * Ensured ADA compliance across all views to align with California regulations
 * Set up Git workflows and QA environments for stable, scalable deployment
 * Collaborated with UX, content, and marketing teams to match NBA brand goals

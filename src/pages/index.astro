@@ -37,6 +37,8 @@ const now = Date.now();
 const featuredRoles = roles
   .filter(r => r.data.isActive !== false)
   .sort((a, b) => {
+    if (a.data.featured && !b.data.featured) return -1;
+    if (!a.data.featured && b.data.featured) return 1;
     const aCurrent = Boolean(a.data.current);
     const bCurrent = Boolean(b.data.current);
     if (aCurrent && bCurrent) {
@@ -47,8 +49,6 @@ const featuredRoles = roles
       if (aCurrent && !bCurrent) return -1;
       if (!aCurrent && bCurrent) return 1;
     }
-    if (a.data.featured && !b.data.featured) return -1;
-    if (!a.data.featured && b.data.featured) return 1;
     if ((a.data.sortOrder ?? 0) !== (b.data.sortOrder ?? 0)) return (a.data.sortOrder ?? 0) - (b.data.sortOrder ?? 0);
     return b.data.startDate.getTime() - a.data.startDate.getTime();
   })

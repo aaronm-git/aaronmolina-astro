@@ -4,10 +4,10 @@
   "url": "https://modelcontextprotocol.io",
   "featured": true,
   "sortOrder": 0,
-  "name": "MCP Servers",
+  "name": "Model Context Protocol (MCP)",
   "level": 8,
   "projects": [
-    "aaronmolina-astro"
+    "pagelyft-seo-agent"
   ],
   "logo": "model-context-protocol.svg"
 }

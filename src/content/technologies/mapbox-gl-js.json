@@ -1,0 +1,8 @@
+{
+  "name": "Mapbox GL JS",
+  "slug": "mapbox-gl-js",
+  "category": "library",
+  "projects": [
+    "azamara-website"
+  ]
+}

@@ -1,6 +1,6 @@
 {
-  "siteTitle": "Aaron Molina | Full Stack Developer, Composable Web & AI Consultant",
-  "siteDescription": "Full stack developer and consultant with 14+ years experience building composable, high-performance websites and AI-powered applications with Astro, Next.js, Sanity, and Claude Code. Available for hire, remote US or Miami.",
+  "siteTitle": "Lead Front-End Engineer & Digital Experience Manager | Aaron Molina",
+  "siteDescription": "Front-end engineering, full-stack development, and digital experience management for cruise, hospitality, sports, and live entertainment. Based in Miami, FL.",
   "siteUrl": "https://www.aaronmolina.me",
   "keywords": [
     "Full Stack Developer",
@@ -30,10 +30,10 @@
   ],
   "author": {
     "name": "Aaron Molina",
-    "email": "aaron@aaronmolina.me",
+    "email": "hire@aaronmolina.me",
     "url": "https://aaronmolina.me",
-    "bio": "Senior full stack developer with production experience in React, Next.js, Astro, and headless CMS platforms. I led frontend delivery for Clippers.com, migrated HEAT.com from Drupal, and built PoolPuma on my own. Available for new projects, remote US or Miami.",
-    "jobTitle": "Senior React & Next.js Developer",
+    "bio": "I lead front-end engineering and deliver full-stack web projects across cruise, hospitality, sports, live entertainment, and consumer brands. My work includes Azamara’s cruise booking experience, live NBA game-day operations, and production AI workflows at PageLyft.",
+    "jobTitle": "Lead Front-End Engineer | Web & Digital Experience Manager",
     "location": "Miami, FL",
     "socialLinks": [
       {
@@ -77,7 +77,16 @@
       "Headless CMS",
       "Frontend Development",
       "Web Performance",
-      "Tailwind CSS"
+      "Tailwind CSS",
+      "CrafterCMS",
+      "Versonix Seaware",
+      "Mapbox GL JS",
+      "Python",
+      "Google Tag Manager",
+      "Google Analytics 4",
+      "Model Context Protocol",
+      "Web Content Accessibility Guidelines",
+      "Core Web Vitals"
     ]
   },
   "contact": {

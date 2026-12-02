@@ -1,31 +1,37 @@
 {
-  "title": "Lead Full-stack Developer",
+  "title": "Lead Front-End Developer",
   "slug": "la-clippers-2024-lead-frontend-developer",
   "organization": "la-clippers",
-  "location": "Miami, Florida, United States",
-  "employmentType": "full_time",
-  "startDate": "2024-11-01T00:00:00Z",
+  "location": "Miami, Florida, United States (Remote)",
+  "employmentType": "contract",
+  "startDate": "2024-08-01T00:00:00Z",
   "endDate": "2025-06-01T00:00:00Z",
   "current": false,
-  "summary": "Led frontend delivery for Clippers.com and FireAidLA.org, integrating APIs and partnering with cross-functional teams to improve UX across devices.",
+  "summary": "Led front-end architecture and campaign delivery for Clippers.com and supported live NBA game-day web operations.",
   "highlights": [
-    "Spearheaded frontend development for Clippers.com and FireAidLA.org",
-    "Integrated RESTful APIs to improve communication with third-party systems",
-    "Mentored junior developers and established best practices",
-    "Collaborated with cross-functional teams to build user-friendly web pages"
+    "Led front-end development for Clippers.com with Nuxt, Vue, Tailwind CSS, REST APIs, and AWS. Worked with UX, content, and marketing teams on ticketing, schedules, and promotional launches.",
+    "Managed after-hours game-day coverage, logged live events, and verified scores and stats. Coordinated e-commerce promotion links and set up GTM and UTM campaign tracking.",
+    "Built and launched FireAidLA.org in under 72 hours during the Los Angeles wildfires, integrating Stripe and preparing the site for peak traffic.",
+    "Fixed WCAG 2.1 AA accessibility issues in the ClippersHQ.com Shopify theme, mentored junior developers through code review, and worked with NBA engineering on security patches."
   ],
   "achievements": [
-    "Improved cross-device user experience for flagship properties"
+    "FireAidLA.org supported a wildfire relief effort that raised an estimated $100 million."
   ],
   "technologies": [
     "vue-js",
     "nuxt",
-    "javascript",
+    "tailwindcss",
     "rest-api",
-    "frontend"
+    "aws",
+    "shopify",
+    "liquid",
+    "gtm",
+    "accessibility"
   ],
-  "projects": [],
-  "featured": false,
+  "projects": [
+    "clippers-website"
+  ],
+  "featured": true,
   "sortOrder": 0,
   "isActive": true
 }

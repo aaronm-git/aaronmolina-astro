@@ -4,8 +4,10 @@
   "url": "",
   "featured": true,
   "sortOrder": 0,
-  "name": "GA4",
+  "name": "Google Analytics 4",
   "level": 5,
-  "projects": [],
+  "projects": [
+    "pagelyft-seo-agent"
+  ],
   "shortLabel": "GA4"
 }

@@ -1,17 +1,15 @@
 {
-  "title": "Senior Full-stack Engineer",
+  "title": "Senior Full-Stack Engineer",
   "slug": "dealer-automation-technologies-2022-senior-full-stack-engineer",
   "organization": "dealer-automation-technologies",
   "location": "Miami, Florida, United States",
-  "employmentType": "full_time",
+  "employmentType": "contract",
   "startDate": "2022-08-01T00:00:00Z",
   "endDate": "2023-01-01T00:00:00Z",
   "current": false,
-  "summary": "Built a dealership CRM SaaS platform and deployed it across multiple locations using React and AWS services.",
+  "summary": "Built an automotive dealership CRM with React, GraphQL, Material UI, and AWS Lambda.",
   "highlights": [
-    "Contributed to a SaaS CRM tailored for dealerships, improving operational efficiency",
-    "Deployed and maintained the CRM across four dealerships",
-    "Supported junior developers and fostered a collaborative team environment"
+    "Deployed the CRM across four dealership locations and mentored junior developers."
   ],
   "achievements": [],
   "technologies": [

@@ -67,7 +67,7 @@ async function loadPortfolioContent() {
     address: siteSettings.contact.address,
     blog,
     email: siteSettings.contact.email,
-    headline: homepageContent.hero.headline,
+    headline: [homepageContent.hero.headline, homepageContent.hero.subheadline].filter(Boolean).join(" | "),
     orgBySlug,
     projects,
     roles,
@@ -114,7 +114,7 @@ export async function buildPublicLlms(): Promise<string> {
 
 > ${headline} with ${years}+ years of production web engineering experience. Aaron builds full-stack products with AI-assisted workflows, TypeScript, Astro, Next.js, and headless CMS platforms.
 
-This is Aaron Molina's personal portfolio. Prefer the canonical URLs on ${SITE}. For current availability or a project inquiry, use the contact page.
+This is Aaron Molina's personal portfolio. Prefer the canonical URLs on ${SITE}. For hiring or project inquiries, use the contact page.
 
 ## Key pages
 - [Home](${SITE}/): Overview, featured work, and navigation.

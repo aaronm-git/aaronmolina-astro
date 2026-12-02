@@ -1,5 +1,5 @@
 {
-  "title": "Lead Front-end Engineer",
+  "title": "Lead Front-End Engineer",
   "slug": "azamara-cruises-2022-lead-frontend-developer",
   "organization": "azamara-cruises",
   "location": "Miami, Florida, United States",
@@ -7,24 +7,34 @@
   "startDate": "2023-01-01T00:00:00Z",
   "endDate": "2024-04-01T00:00:00Z",
   "current": false,
-  "summary": "Built reusable content blocks in CrafterCMS and implemented REST/GraphQL APIs, partnering with design to deliver author-friendly components.",
+  "summary": "Led front-end engineering during Azamara’s move off Royal Caribbean’s technology stack. Built cruise discovery, itinerary maps, and booking handoffs to Seaware.",
   "highlights": [
-    "Built reusable content block components in CrafterCMS for marketing teams",
-    "Implemented and managed RESTful and GraphQL APIs",
-    "Collaborated with Figma designers to ship reusable components for content authors"
+    "Wrote Python scripts for AWS S3 asset checks and XML batches of 2,500 to 3,000 records. Built SvelteKit and Zod tools with the shore excursions team to clean and import excursions and land activities into Seaware and CrafterCMS, saving days of manual work.",
+    "Built reusable CrafterCMS authoring blocks with FreeMarker, JavaScript, and Bootstrap 5. Worked with Crafter’s Java back-end team and Figma designers.",
+    "Built per-cruise excursion listings, port-of-call filters, land program details, and REST API-powered cruise search filters for destinations, ships, sailing dates, and promotions.",
+    "Built interactive Mapbox GL JS itinerary maps with custom sea routes, land-tour overlays, and embarkation, overnight, and disembarkation states. Added CMS controls and GTM interaction events.",
+    "Worked with the Crafter and Seaware teams on URL and query-parameter handoffs into Versonix Seaware TouchB2C and TouchX. Used GTM dataLayer events and UTM parameters for campaign attribution.",
+    "Partnered with the Marketing Director on after-hours cruise, World Cruise, and promotional launches. Ran end-to-end Seaware test bookings, fixed missing packages and incorrect sailing dates, and integrated HubSpot forms and OneTrust privacy controls."
   ],
-  "achievements": [],
+  "achievements": [
+    "Cut seasonal campaign and page deployment turnaround by approximately 40%."
+  ],
   "technologies": [
     "craftercms",
-    "graphql",
+    "python",
+    "mapbox-gl-js",
+    "seaware",
+    "rest-api",
     "javascript",
-    "html5",
-    "css3",
     "bootstrap",
-    "python"
+    "aws",
+    "gtm",
+    "sass"
   ],
-  "projects": [],
-  "featured": false,
+  "projects": [
+    "azamara-website"
+  ],
+  "featured": true,
   "sortOrder": 0,
   "isActive": true
 }
